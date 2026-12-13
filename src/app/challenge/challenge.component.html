@@ -1,0 +1,93 @@
+<main class="challenge-page">
+  <div class="challenge-container">
+    <header class="challenge-header">
+      <a routerLink="/" class="back-link">← Volver a la Misión 02</a>
+      <span class="eyebrow">ENTREGABLE 02</span>
+      <h1>Arena de Escuadrones: <span>Dragones vs Robots</span></h1>
+      <p class="intro">
+        Construye el cuadrilátero de batalla interactivo aplicando los fundamentos reactivos de la Misión 02.
+      </p>
+    </header>
+
+    <!-- GUÍA DE REQUISITOS DEL RETO -->
+    <section class="briefing-box">
+      <h3>🎯 Requisitos de Implementación:</h3>
+      <ol class="requirements-list">
+        <li>
+          <strong>Signals de Estado:</strong> guarda los combatientes en un <code>signal&lt;Fighter[]&gt;</code>
+          y calcula con <code>computed</code> la salud de cada bando y qué bando domina.
+        </li>
+        <li>
+          <strong>Control Flow Moderno:</strong> pinta la arena con <code>&#64;for</code> e incluye un bloque
+          <code>&#64;empty</code> para cuando no quede nadie.
+        </li>
+        <li>
+          <strong>Componente Hijo:</strong> crea <code>FighterCardComponent</code>, que recibe al combatiente con
+          <code>&#64;Input()</code> y avisa al padre con <code>&#64;Output()</code> para atacar, curar y retirar.
+        </li>
+        <li>
+          <strong>Pipes:</strong> crea un pipe propio para el bando y usa un pipe nativo (como <code>percent</code>)
+          para la salud restante.
+        </li>
+        <li>
+          <strong>Reinicio:</strong> añade un botón que devuelva la batalla a su estado inicial.
+        </li>
+      </ol>
+      <p class="requirements-note">
+        📄 Los requisitos completos, con todos los detalles, están en <code>enunciados.md</code>.
+      </p>
+    </section>
+
+    <!-- ZONA DE TRABAJO PARA EL ALUMNADO -->
+    <section class="work-area" aria-label="Espacio para implementar la solución">
+      <div class="workspace-placeholder">
+        <span class="workspace-icon">⚔️</span>
+        <h3>Arena interactiva</h3>
+        <!-- Botón de reinicio general siempre disponible -->
+        <button type="button" (click)="resetBatalla()">🔄 Reiniciar partida</button>
+
+          <!--   recórrelos con @for  -->
+        @for (luchador of fighters(); track luchador.id) {
+          <!--
+          <p>
+            {{ luchador.name }} ({{ luchador.faction }}) <br>
+            Vida: {{ luchador.health }} / {{ luchador.maxHealth }}
+          </p>
+          -->
+          <!--
+          Corchetes [] Sirven para enviar datos hacia abajo. De Padre a Hijo): (al @Input() del componente hijo).
+          Paréntesis () Sirven para escuchar eventos que suben. De Hijo a Padre (su @Output()).
+          -->
+          <app-fighter-card
+            [fighter]="luchador"
+            (attack)="onAttackFighter($event)"
+            (heal)="onHealFighter($event)"
+            (dismiss)="onDismissFighter($event)"
+          />
+          <!--   pro si esta vacia @empty  -->
+        } @empty {
+          <div class="banner-vacia">
+            <p>¡La arena está desierta! Todos los combatientes han abandonado el cuadrilátero.</p>
+            <!-- botón para reiniciar la batalla -->
+            <button type="button" (click)="resetBatalla()">🔄 Reiniciar batalla</button>
+          </div>
+        }
+
+        <br>
+
+        @if (totalCount() > 0) {
+          <p><b>Total luchadores: {{ totalCount() }}</b></p>
+          <p>Vida total Robots: {{ robotHealth() }} · Vida total Dragones: {{ dragonHealth() }} · 🏆 Ganan los: {{ dominatingFaction() }} </p>
+
+          @if (robotHealth() == 0 && dragonHealth() == 0){
+            <div class="banner-derrotada">
+              <p>¡Todos los combatientes han caído en combate! 💀</p>
+              <!-- botón para reiniciar la batalla -->
+              <button type="button" (click)="resetBatalla()">🔄 Reiniciar batalla</button>
+            </div>
+          }
+        }
+      </div>
+    </section>
+  </div>
+</main>

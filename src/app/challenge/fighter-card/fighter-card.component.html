@@ -1,0 +1,38 @@
+<!-- Angular evalúa si fighter.status === 'derrotado' es verdadero: -->
+<div class="card" [class.defeated]="fighter.status === 'derrotado'">
+  <!-- Escribe las propidades del luchador -->
+  <!-- Aplicamos nuestro pipe personalizado 'factionBadge' para mostrar el emblema del bando -->
+  <h4>{{ fighter.name }} — {{ fighter.faction | factionBadge }}</h4>
+  <p>
+    Estado: <strong>{{ fighter.status }}</strong>
+    @if (fighter.status === 'derrotado') { 💀 }
+  </p>
+  <p>Salud: {{ fighter.health }} / {{ fighter.maxHealth }} HP
+    <!-- Usamos el pipe nativo percent a la division vida / vida maxima del luchdor
+    percent:'1.0-0' Convierte el decimal resultante en porcentaje % sin decimales -->
+    ({{ (fighter.health / fighter.maxHealth) | percent:'1.0-0' }})</p>
+  <p>Ataque: {{ fighter.attackPower }} · Victorias: {{ fighter.victories }}</p>
+
+  <!-- Botones para atacar, curar y retirada -->
+  <div class="actions">
+    <!-- Al igual que <button disabled="false"> en HTML, con corchetes [disabled] =,
+    Angular lee el valor (true o false) y pone o quita el atributo solo, activando/desactivando el boton -->
+    <button
+      type="button"
+      (click)="onAttack()"
+      [disabled]="fighter.status === 'derrotado'">
+      ⚔️ Atacar (-15)
+    </button>
+
+    <button
+      type="button"
+      (click)="onHeal()"
+      [disabled]="fighter.health === fighter.maxHealth">
+      🧪 Curar (+10)
+    </button>
+
+    <button type="button" (click)="onDismiss()">
+      🎯 Retirar
+    </button>
+  </div>
+</div>
